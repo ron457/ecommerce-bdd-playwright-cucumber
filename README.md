@@ -1,4 +1,4 @@
-# Ophelia BDD Test Framework
+# BDD Test Framework
 
 A scalable end-to-end test automation framework built using **Playwright**, **Cucumber (BDD)**, and **TypeScript**, following the Page Object Model (POM) design pattern. Built and tested against the [Practice Software Testing — ToolShop Demo](https://practicesoftwaretesting.com).
 

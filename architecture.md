@@ -4,6 +4,7 @@ This framework tests shopping journeys on the Practice Software Testing ToolShop
 
 ## How a scenario runs
 
+```mermaid
 flowchart TD
     CMD["npm test or a tagged npm command"] --> RUN["Cucumber loads features and step definitions"]
     RUN --> BEFORE["Before hook opens a fresh Chromium session"]
@@ -14,6 +15,8 @@ flowchart TD
     SHOT --> NEXT{"Another step to execute?"}
     NEXT -->|Yes| STEP
     NEXT -->|No| AFTER["After hook closes the browser"]
+```
+
 1. `npm test` starts Cucumber. `cucumber.cjs` loads feature files from `tests/features/` and TypeScript step definitions from `tests/step-definitions/`.
 2. Before each scenario, the `Before` hook in `shop.steps.ts` launches Chromium in a visible browser window with a 250 ms action delay. It creates a fresh browser context, page, and `ShopPage` instance.
 3. Each Gherkin step calls a method in `tests/pages/shop.page.ts`. This page object defines browser actions, selectors, and assertions. It reads test inputs from `Assets/test-data/shop-data.json`.
@@ -34,24 +37,16 @@ The cart scenario ends after opening the cart. Item identity, quantity, and pric
 
 ## Checkout behaviour
 
-    flowchart TD
-        START["Add a product to the cart and proceed to checkout"] --> PATH{"Which scenario is running?"}
-    
-        PATH -->|Authenticated checkout| AUTH["Submit the configured credentials"]
-        AUTH --> CONTROL{"Signed-in checkout control appears within 30 seconds?"}
-        CONTROL -->|Yes| BILL["Enter billing details"]
-        CONTROL -->|No| FAIL["Step fails"]
-    
-        PATH -->|Guest checkout| GUEST["Submit the configured credentials"]
-        GUEST --> ERROR{"Invalid email or password appears within 10 seconds?"}
-        ERROR -->|No| FAIL
-        ERROR -->|Yes| CAPTURE["Capture the rejection and select Continue as Guest"]
-        CAPTURE --> DETAILS["Enter guest details and verify the displayed guest name"]
-        DETAILS --> BILL
-    
-        BILL --> PAY["Select cash on delivery and click Finish"]
-        PAY --> VERIFY["Check the payment success message"]
-        VERIFY --> FINISH["Click Finish again and verify the order confirmation"]
+```mermaid
+flowchart TD
+    A["Submit the test account credentials"] --> B{"Does the expected login error appear?"}
+    B -->|Yes| C["Capture the error and select Continue as Guest"]
+    B -->|No| D["Fail the guest checkout step"]
+    C --> E["Enter guest details and verify the guest name"]
+    E --> F["Complete billing and payment"]
+    F --> G["Verify the final order confirmation"]
+ ```
+
 Authenticated and guest checkout run as separate scenarios. Each starts in a fresh browser session, selects a product, adds it to the cart, and proceeds to checkout.
 
 **Authenticated checkout.** After submitting the login form, the test waits for the signed-in checkout control (`proceed-2`). If the control does not appear within 30 seconds, the step fails.
@@ -78,6 +73,7 @@ The browser and operating-system labels in `report.ts` are fixed values. The rep
 
 ## GitHub Actions
 
+```mermaid
 flowchart TD
     subgraph CUC["Cucumber scenarios"]
         LOCAL["npm test or npm run test:regression"] --> RUN["Cucumber runs the selected Gherkin scenarios"]
@@ -92,6 +88,8 @@ flowchart TD
         INSTALL --> TEST["npx playwright test"]
         TEST --> UPLOAD["Attempt to upload playwright-report/ unless cancelled"]
     end
+```
+
 The workflow in `.github/workflows/playwright.yml` runs on pushes to `main` or `master` and on pull requests targeting either branch. On Ubuntu, it installs dependencies with `npm ci`, installs Playwright browsers and system dependencies, and runs `npx playwright test`.
 
 The root `playwright.config.ts` defines Chromium, Firefox, and WebKit projects for Playwright Test. After a non-cancelled run, the workflow attempts to upload `playwright-report/` with a 30-day retention period.

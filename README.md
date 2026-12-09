@@ -224,7 +224,8 @@ npm run test:register       # Registration flow
 npm run test:cart           # Cart flow
 npm run test:checkout       # Authenticated checkout
 npm run test:checkout-guest # Guest checkout (no account needed)
-npm run test:regression     # Full regression suite
+npm run test:regression     # Run authenticated and guest checkout scenarios
+npm test                    # Run all five Cucumber scenarios
 ```
 
 **Generate HTML report after regression**
@@ -285,22 +286,17 @@ The report includes browser info, platform, execution timestamp, and all scenari
 
 ## CI/CD
 
-The suite runs automatically on every push via **GitHub Actions** (`.github/workflows/playwright.yml`).
+GitHub Actions runs Playwright Test (`npx playwright test`) on pushes to `main` or `master` and on pull requests targeting either branch. The workflow is defined in `.github/workflows/playwright.yml`.
 
-To trigger manually: push any commit to the repository or open a pull request.
+To run the five Cucumber scenarios locally, use `npm test`.
 
 ---
 
 ## Adapting to a New Site
 
-The framework is built to be reusable. To target a different e-commerce site:
-
-1. Update `Assets/test-data/shop-data.json` with new URL and test data
-2. Update `utilities/locators/shop.locator.ts` with the new site's selectors
-3. Update `tests/pages/shop.page.ts` if the UI flow differs
-4. Update `tests/features/shop.feature` with new scenarios
-
-No changes needed outside the `tests` folder and `utilities/locators` for most sites.
+1. Update the homepage URL and test inputs in `Assets/test-data/shop-data.json`.
+2. Update the selectors, page actions, assertions, and hard-coded login and registration URLs in `tests/pages/shop.page.ts`.
+3. Update affected scenarios in `tests/features/shop.feature`. If you introduce new Gherkin steps, add their bindings in `tests/step-definitions/shop.steps.ts`.
 
 ---
 

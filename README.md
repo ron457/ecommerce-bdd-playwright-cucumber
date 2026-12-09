@@ -1,6 +1,6 @@
 # BDD Test Framework
 
-A scalable end-to-end test automation framework built using **Playwright**, **Cucumber (BDD)**, and **TypeScript**, following the Page Object Model (POM) design pattern. Built and tested against the [Practice Software Testing — ToolShop Demo](https://practicesoftwaretesting.com).
+An end-to-end test automation framework for the [ToolShop Demo](https://practicesoftwaretesting.com), built with **Playwright**, **Cucumber (BDD)**, and **TypeScript** using the **Page Object Model (POM)**. It tests how shoppers add items to their cart and complete checkout. In the guest checkout scenario, the test checks for a rejected sign-in, continues as a guest, and verifies the order confirmation. Step-by-step screenshots and an HTML report show what happened during each run.
 
 ---
 
@@ -141,8 +141,8 @@ npm --version
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/ron457/Cucumber-Test-Ophelia.git
-cd Cucumber-Test-Ophelia
+git clone https://github.com/ron457/ecommerce-bdd-playwright-cucumber.git
+cd ecommerce-bdd-playwright-cucumber
 ```
 
 **2. Install dependencies**
@@ -318,6 +318,8 @@ No changes needed outside the `tests` folder and `utilities/locators` for most s
 
 ## Authors
 
-**Anshuman Nayak**  
-**Piyush Nayak**  
-**Rhitav Gangopadhyay**  
+- Anshuman Nayak
+- Piyush Nayak
+- Rhitav Gangopadhyay
+
+We built this framework as a three-person team to help make e-commerce testing easier, starting with the steps a shopper takes from cart to checkout.

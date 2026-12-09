@@ -34,24 +34,24 @@ The cart scenario ends after opening the cart. Item identity, quantity, and pric
 
 ## Checkout behaviour
 
-flowchart TD
-    START["Add a product to the cart and proceed to checkout"] --> PATH{"Which scenario is running?"}
-
-    PATH -->|Authenticated checkout| AUTH["Submit the configured credentials"]
-    AUTH --> CONTROL{"Signed-in checkout control appears within 30 seconds?"}
-    CONTROL -->|Yes| BILL["Enter billing details"]
-    CONTROL -->|No| FAIL["Step fails"]
-
-    PATH -->|Guest checkout| GUEST["Submit the configured credentials"]
-    GUEST --> ERROR{"Invalid email or password appears within 10 seconds?"}
-    ERROR -->|No| FAIL
-    ERROR -->|Yes| CAPTURE["Capture the rejection and select Continue as Guest"]
-    CAPTURE --> DETAILS["Enter guest details and verify the displayed guest name"]
-    DETAILS --> BILL
-
-    BILL --> PAY["Select cash on delivery and click Finish"]
-    PAY --> VERIFY["Check the payment success message"]
-    VERIFY --> FINISH["Click Finish again and verify the order confirmation"]
+    flowchart TD
+        START["Add a product to the cart and proceed to checkout"] --> PATH{"Which scenario is running?"}
+    
+        PATH -->|Authenticated checkout| AUTH["Submit the configured credentials"]
+        AUTH --> CONTROL{"Signed-in checkout control appears within 30 seconds?"}
+        CONTROL -->|Yes| BILL["Enter billing details"]
+        CONTROL -->|No| FAIL["Step fails"]
+    
+        PATH -->|Guest checkout| GUEST["Submit the configured credentials"]
+        GUEST --> ERROR{"Invalid email or password appears within 10 seconds?"}
+        ERROR -->|No| FAIL
+        ERROR -->|Yes| CAPTURE["Capture the rejection and select Continue as Guest"]
+        CAPTURE --> DETAILS["Enter guest details and verify the displayed guest name"]
+        DETAILS --> BILL
+    
+        BILL --> PAY["Select cash on delivery and click Finish"]
+        PAY --> VERIFY["Check the payment success message"]
+        VERIFY --> FINISH["Click Finish again and verify the order confirmation"]
 Authenticated and guest checkout run as separate scenarios. Each starts in a fresh browser session, selects a product, adds it to the cart, and proceeds to checkout.
 
 **Authenticated checkout.** After submitting the login form, the test waits for the signed-in checkout control (`proceed-2`). If the control does not appear within 30 seconds, the step fails.
